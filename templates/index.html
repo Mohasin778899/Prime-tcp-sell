@@ -1,1477 +1,568 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CSR YEAMIN · Level Up Bot — Crafted by CSR YEAMIN</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --cream: #f4ede0;
-            --cream-2: #ece3d2;
-            --paper: #fbf7ee;
-            --plum: #2b1622;
-            --plum-2: #3d1f2f;
-            --wine: #5c1a2e;
-            --rose: #b8416b;
-            --gold: #c9964a;
-            --gold-light: #e8c88a;
-            --terra: #c25a3c;
-            --sage: #7a8a5c;
-            --ink: #1a1016;
-            --ink-soft: #5c4a52;
-            --ink-mute: #8a7680;
-            --line: rgba(43, 22, 34, 0.12);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'DM Sans', sans-serif;
-            background: var(--cream);
-            color: var(--ink);
-            min-height: 100vh;
-            padding: 0;
-            overflow-x: hidden;
-            background-image:
-                radial-gradient(ellipse 50% 40% at 0% 0%, rgba(201, 150, 74, 0.10), transparent 60%),
-                radial-gradient(ellipse 45% 50% at 100% 100%, rgba(184, 65, 107, 0.08), transparent 60%);
-            background-attachment: fixed;
-        }
-
-        .container {
-            max-width: 1440px;
-            margin: 0 auto;
-            padding: 0 28px;
-        }
-
-        /* ============================================
-           MARQUEE CREDIT TICKER
-           ============================================ */
-        .marquee {
-            background: var(--plum);
-            color: var(--cream);
-            overflow: hidden;
-            border-bottom: 1px solid var(--gold);
-            position: relative;
-            z-index: 5;
-        }
-
-        .marquee-track {
-            display: flex;
-            gap: 0;
-            animation: marquee-scroll 28s linear infinite;
-            white-space: nowrap;
-            padding: 11px 0;
-        }
-
-        @keyframes marquee-scroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        .marquee-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 18px;
-            padding: 0 22px;
-            font-family: 'DM Mono', monospace;
-            font-size: 11px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            font-weight: 500;
-        }
-
-        .marquee-item .star {
-            color: var(--gold);
-            font-size: 10px;
-        }
-
-        .marquee-item b {
-            font-family: 'Fraunces', serif;
-            font-size: 14px;
-            letter-spacing: 1.5px;
-            font-weight: 700;
-            color: var(--gold-light);
-            font-style: italic;
-        }
-
-        /* ============================================
-           HERO / HEADER
-           ============================================ */
-        .hero {
-            padding: 42px 0 28px;
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 40px;
-            align-items: end;
-            border-bottom: 1px solid var(--line);
-            position: relative;
-        }
-
-        .hero-left { position: relative; }
-
-        .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            font-family: 'DM Mono', monospace;
-            font-size: 10.5px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--wine);
-            font-weight: 500;
-            margin-bottom: 16px;
-            padding: 6px 14px;
-            border: 1px solid var(--wine);
-            border-radius: 100px;
-            background: rgba(92, 26, 46, 0.03);
-        }
-
-        .eyebrow::before {
-            content: "";
-            width: 6px; height: 6px;
-            border-radius: 50%;
-            background: var(--rose);
-            box-shadow: 0 0 0 3px rgba(184, 65, 107, 0.2);
-            animation: dot-pulse 2s ease-in-out infinite;
-        }
-
-        @keyframes dot-pulse {
-            0%, 100% { box-shadow: 0 0 0 3px rgba(184, 65, 107, 0.2); }
-            50% { box-shadow: 0 0 0 6px rgba(184, 65, 107, 0.06); }
-        }
-
-        .hero h1 {
-            font-family: 'Fraunces', serif;
-            font-size: clamp(38px, 5.5vw, 66px);
-            font-weight: 500;
-            line-height: 0.95;
-            letter-spacing: -2.5px;
-            color: var(--plum);
-            margin-bottom: 18px;
-            font-variation-settings: "opsz" 144;
-        }
-
-        .hero h1 em {
-            font-style: italic;
-            font-weight: 400;
-            color: var(--wine);
-            position: relative;
-        }
-
-        .hero h1 em::after {
-            content: "";
-            position: absolute;
-            left: 0; right: 0;
-            bottom: 6px;
-            height: 8px;
-            background: linear-gradient(90deg, var(--gold-light), var(--gold));
-            opacity: 0.4;
-            z-index: -1;
-            border-radius: 4px;
-        }
-
-        .hero-sub {
-            font-size: 15px;
-            color: var(--ink-soft);
-            max-width: 520px;
-            line-height: 1.6;
-            font-weight: 400;
-        }
-
-        .hero-sub .hl {
-            color: var(--wine);
-            font-weight: 600;
-            font-style: italic;
-            font-family: 'Fraunces', serif;
-        }
-
-        .hero-right {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 14px;
-        }
-
-        .credit-seal {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 14px 22px;
-            background: linear-gradient(135deg, var(--paper), var(--cream-2));
-            border: 1px solid var(--gold);
-            border-radius: 100px;
-            box-shadow:
-                0 1px 0 rgba(255,255,255,0.9) inset,
-                0 8px 28px -10px rgba(43, 22, 34, 0.25);
-        }
-
-        .seal-mark {
-            width: 38px; height: 38px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--gold), var(--terra));
-            color: var(--cream);
-            display: flex; align-items: center; justify-content: center;
-            font-family: 'Fraunces', serif;
-            font-size: 17px;
-            font-weight: 700;
-            font-style: italic;
-            border: 2px solid var(--paper);
-            box-shadow: 0 0 0 1px var(--gold), 0 4px 12px rgba(201, 150, 74, 0.4);
-        }
-
-        .seal-text {
-            display: flex;
-            flex-direction: column;
-            gap: 1px;
-        }
-
-        .seal-text .label {
-            font-family: 'DM Mono', monospace;
-            font-size: 8.5px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--ink-mute);
-            font-weight: 500;
-        }
-
-        .seal-text .name {
-            font-family: 'Fraunces', serif;
-            font-size: 16px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            color: var(--plum);
-            font-style: italic;
-        }
-
-        .hero-actions {
-            display: flex;
-            gap: 10px;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            padding: 12px 22px;
-            font-size: 12.5px;
-            font-weight: 600;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
-            font-family: 'DM Sans', sans-serif;
-            cursor: pointer;
-            border-radius: 100px;
-            transition: all 0.25s ease;
-            border: 1px solid transparent;
-        }
-
-        .btn-ghost {
-            background: transparent;
-            border-color: var(--line);
-            color: var(--plum);
-        }
-
-        .btn-ghost:hover {
-            border-color: var(--plum);
-            background: var(--paper);
-        }
-
-        .btn-solid {
-            background: var(--plum);
-            color: var(--cream);
-            box-shadow: 0 8px 24px -8px rgba(43, 22, 34, 0.5);
-        }
-
-        .btn-solid:hover {
-            background: var(--wine);
-            transform: translateY(-2px);
-            box-shadow: 0 12px 32px -8px rgba(92, 26, 46, 0.6);
-        }
-
-        /* ============================================
-           STATS — Editorial columns
-           ============================================ */
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0;
-            padding: 32px 0;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .stat {
-            padding: 0 26px;
-            border-right: 1px solid var(--line);
-            position: relative;
-        }
-
-        .stat:first-child { padding-left: 0; }
-        .stat:last-child { border-right: none; padding-right: 0; }
-
-        .stat-index {
-            font-family: 'DM Mono', monospace;
-            font-size: 10px;
-            letter-spacing: 2px;
-            color: var(--ink-mute);
-            margin-bottom: 14px;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .stat-index::before {
-            content: "";
-            width: 14px; height: 1px;
-            background: var(--ink-mute);
-        }
-
-        .stat-num {
-            font-family: 'Fraunces', serif;
-            font-size: clamp(36px, 4vw, 52px);
-            font-weight: 500;
-            line-height: 1;
-            letter-spacing: -2px;
-            color: var(--plum);
-            font-variation-settings: "opsz" 144;
-            margin-bottom: 6px;
-        }
-
-        .stat-num.accent-wine { color: var(--wine); }
-        .stat-num.accent-terra { color: var(--terra); }
-        .stat-num.accent-sage { color: var(--sage); }
-
-        .stat-label {
-            font-size: 12px;
-            color: var(--ink-soft);
-            letter-spacing: 0.3px;
-            font-weight: 500;
-        }
-
-        /* ============================================
-           MAIN LAYOUT
-           ============================================ */
-        .layout {
-            display: grid;
-            grid-template-columns: 1fr 380px;
-            gap: 48px;
-            padding: 40px 0 60px;
-            align-items: start;
-        }
-
-        @media (max-width: 1040px) {
-            .layout { grid-template-columns: 1fr; }
-            .hero { grid-template-columns: 1fr; }
-            .hero-right { align-items: flex-start; }
-            .stats { grid-template-columns: repeat(2, 1fr); row-gap: 30px; }
-            .stat:nth-child(2) { border-right: none; }
-            .stat:nth-child(3) { padding-left: 0; }
-            .stat:nth-child(1), .stat:nth-child(2) { padding-bottom: 24px; border-bottom: 1px solid var(--line); }
-        }
-
-        @media (max-width: 560px) {
-            .container { padding: 0 20px; }
-            .stats { grid-template-columns: 1fr; }
-            .stat { padding: 20px 0 !important; border-right: none; border-bottom: 1px solid var(--line); }
-            .stat:last-child { border-bottom: none; }
-            .hero-actions { flex-direction: column; width: 100%; }
-            .btn { justify-content: center; }
-        }
-
-        /* ============================================
-           SECTION HEADER
-           ============================================ */
-        .section-head {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            margin-bottom: 26px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .section-title {
-            font-family: 'Fraunces', serif;
-            font-size: 28px;
-            font-weight: 500;
-            letter-spacing: -0.8px;
-            color: var(--plum);
-            font-variation-settings: "opsz" 144;
-        }
-
-        .section-title em {
-            font-style: italic;
-            color: var(--wine);
-            font-weight: 400;
-        }
-
-        .section-tag {
-            font-family: 'DM Mono', monospace;
-            font-size: 10px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--ink-mute);
-            font-weight: 500;
-        }
-
-        /* ============================================
-           ACCOUNT CARDS — editorial style
-           ============================================ */
-        .accounts {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .acc {
-            background: var(--paper);
-            border: 1px solid var(--line);
-            border-radius: 4px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .acc:hover {
-            border-color: var(--gold);
-            box-shadow: 0 18px 48px -20px rgba(43, 22, 34, 0.3);
-            transform: translateY(-2px);
-        }
-
-        .acc::before {
-            content: "";
-            position: absolute;
-            left: 0; top: 0; bottom: 0;
-            width: 3px;
-            background: linear-gradient(180deg, var(--gold), var(--terra));
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .acc:hover::before { opacity: 1; }
-
-        .acc-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 22px 26px;
-            gap: 20px;
-        }
-
-        .acc-id-group {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            min-width: 0;
-        }
-
-        .acc-avatar {
-            width: 52px; height: 52px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--wine), var(--rose));
-            color: var(--cream);
-            display: flex; align-items: center; justify-content: center;
-            font-family: 'Fraunces', serif;
-            font-size: 20px;
-            font-weight: 600;
-            font-style: italic;
-            flex-shrink: 0;
-            box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--gold);
-        }
-
-        .acc-info { min-width: 0; }
-
-        .acc-name {
-            font-family: 'Fraunces', serif;
-            font-size: 20px;
-            font-weight: 600;
-            letter-spacing: -0.3px;
-            color: var(--plum);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 4px;
-        }
-
-        .acc-region {
-            font-family: 'DM Mono', monospace;
-            font-size: 9px;
-            letter-spacing: 1.5px;
-            padding: 3px 8px;
-            background: var(--plum);
-            color: var(--gold-light);
-            border-radius: 3px;
-            font-weight: 500;
-        }
-
-        .acc-uid {
-            font-family: 'DM Mono', monospace;
-            font-size: 11px;
-            color: var(--ink-mute);
-            letter-spacing: 0.5px;
-        }
-
-        .acc-status {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 7px 14px;
-            border-radius: 100px;
-            font-family: 'DM Mono', monospace;
-            font-size: 10px;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            font-weight: 500;
-            flex-shrink: 0;
-        }
-
-        .acc-status.online {
-            background: rgba(122, 138, 92, 0.12);
-            color: #4d5a32;
-            border: 1px solid rgba(122, 138, 92, 0.4);
-        }
-
-        .acc-status.match {
-            background: rgba(194, 90, 60, 0.1);
-            color: var(--terra);
-            border: 1px solid rgba(194, 90, 60, 0.4);
-            animation: match-flicker 1.8s ease-in-out infinite alternate;
-        }
-
-        @keyframes match-flicker {
-            0% { background: rgba(194, 90, 60, 0.08); }
-            100% { background: rgba(194, 90, 60, 0.18); }
-        }
-
-        .status-dot {
-            width: 6px; height: 6px;
-            border-radius: 50%;
-            background: currentColor;
-            box-shadow: 0 0 0 3px currentColor;
-            opacity: 0.5;
-        }
-
-        .acc-status.online .status-dot { opacity: 0.8; }
-        .acc-status.match .status-dot { animation: dot-blink 1s infinite; }
-
-        @keyframes dot-blink {
-            0%, 100% { opacity: 0.4; }
-            50% { opacity: 1; }
-        }
-
-        /* EXP bar */
-        .acc-exp {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            padding: 18px 26px;
-            background: var(--cream);
-            border-top: 1px solid var(--line);
-            border-bottom: 1px solid var(--line);
-        }
-
-        .exp-cell {
-            padding-right: 16px;
-            position: relative;
-        }
-
-        .exp-cell + .exp-cell {
-            padding-left: 22px;
-            border-left: 1px solid var(--line);
-        }
-
-        .exp-cell:last-child { padding-right: 0; }
-
-        .exp-lbl {
-            font-family: 'DM Mono', monospace;
-            font-size: 9px;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: var(--ink-mute);
-            font-weight: 500;
-            margin-bottom: 6px;
-        }
-
-        .exp-val {
-            font-family: 'Fraunces', serif;
-            font-size: 22px;
-            font-weight: 600;
-            color: var(--plum);
-            letter-spacing: -0.5px;
-            line-height: 1;
-        }
-
-        .exp-val.gained { color: var(--sage); }
-
-        .exp-val .plus {
-            font-size: 14px;
-            color: var(--sage);
-            font-weight: 500;
-            margin-right: 2px;
-        }
-
-        /* Level progress */
-        .acc-level {
-            padding: 18px 26px;
-        }
-
-        .level-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        .level-lvl {
-            font-family: 'Fraunces', serif;
-            font-size: 16px;
-            font-weight: 600;
-            color: var(--plum);
-            font-style: italic;
-        }
-
-        .level-lvl span {
-            font-family: 'DM Mono', monospace;
-            font-size: 10px;
-            letter-spacing: 1.2px;
-            color: var(--ink-mute);
-            text-transform: uppercase;
-            font-style: normal;
-            font-weight: 500;
-            margin-right: 4px;
-        }
-
-        .level-matches {
-            font-family: 'DM Mono', monospace;
-            font-size: 10px;
-            letter-spacing: 1px;
-            color: var(--ink-mute);
-            text-transform: uppercase;
-        }
-
-        .level-track {
-            height: 4px;
-            background: var(--cream-2);
-            border-radius: 100px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .level-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--gold), var(--terra), var(--rose));
-            border-radius: 100px;
-            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-        }
-
-        .level-fill::after {
-            content: "";
-            position: absolute;
-            right: -2px; top: 50%;
-            transform: translateY(-50%);
-            width: 10px; height: 10px;
-            border-radius: 50%;
-            background: var(--rose);
-            box-shadow: 0 0 0 2px var(--paper), 0 0 12px rgba(184, 65, 107, 0.6);
-        }
-
-        /* Footer */
-        .acc-foot {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 14px 26px;
-            background: var(--cream);
-            border-top: 1px solid var(--line);
-        }
-
-        .last-match {
-            font-family: 'DM Mono', monospace;
-            font-size: 10px;
-            letter-spacing: 0.5px;
-            color: var(--ink-mute);
-            text-transform: uppercase;
-        }
-
-        .last-match b {
-            color: var(--plum);
-            font-weight: 500;
-        }
-
-        .actions {
-            display: flex;
-            gap: 6px;
-        }
-
-        .act-btn {
-            width: 34px; height: 34px;
-            border-radius: 50%;
-            border: 1px solid var(--line);
-            background: var(--paper);
-            color: var(--ink-soft);
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer;
-            font-size: 12px;
-            transition: all 0.2s ease;
-        }
-
-        .act-btn:hover {
-            background: var(--plum);
-            color: var(--cream);
-            border-color: var(--plum);
-            transform: rotate(45deg);
-        }
-
-        .act-btn.del:hover {
-            background: var(--rose);
-            border-color: var(--rose);
-            color: var(--cream);
-        }
-
-        /* ============================================
-           LOG PANEL — journal style
-           ============================================ */
-        .log-panel {
-            background: var(--plum);
-            border-radius: 8px;
-            overflow: hidden;
-            position: sticky;
-            top: 24px;
-            box-shadow: 0 24px 60px -24px rgba(43, 22, 34, 0.5);
-            border: 1px solid rgba(201, 150, 74, 0.2);
-        }
-
-        .log-head {
-            padding: 22px 26px;
-            border-bottom: 1px solid rgba(201, 150, 74, 0.15);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: linear-gradient(180deg, rgba(92, 26, 46, 0.3), transparent);
-        }
-
-        .log-head-title {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-family: 'Fraunces', serif;
-            font-size: 17px;
-            font-weight: 500;
-            color: var(--gold-light);
-            font-style: italic;
-            letter-spacing: -0.2px;
-        }
-
-        .log-head-title i {
-            font-size: 12px;
-            color: var(--gold);
-        }
-
-        .live-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-family: 'DM Mono', monospace;
-            font-size: 9px;
-            letter-spacing: 1.5px;
-            color: var(--gold-light);
-            text-transform: uppercase;
-            padding: 4px 10px;
-            border: 1px solid rgba(201, 150, 74, 0.4);
-            border-radius: 100px;
-        }
-
-        .live-dot {
-            width: 5px; height: 5px;
-            border-radius: 50%;
-            background: var(--gold);
-            box-shadow: 0 0 8px var(--gold);
-            animation: dot-blink 1.4s infinite;
-        }
-
-        .log-stream {
-            height: 580px;
-            overflow-y: auto;
-            padding: 20px 24px;
-            font-family: 'DM Mono', monospace;
-            font-size: 11.5px;
-            line-height: 1.9;
-            color: rgba(244, 237, 224, 0.7);
-            background: var(--plum);
-        }
-
-        .log-stream::-webkit-scrollbar { width: 5px; }
-        .log-stream::-webkit-scrollbar-track { background: transparent; }
-        .log-stream::-webkit-scrollbar-thumb {
-            background: rgba(201, 150, 74, 0.3);
-            border-radius: 10px;
-        }
-        .log-stream::-webkit-scrollbar-thumb:hover { background: rgba(201, 150, 74, 0.5); }
-
-        .log-item {
-            display: flex;
-            gap: 12px;
-            padding: 3px 0;
-            border-bottom: 1px solid rgba(201, 150, 74, 0.06);
-        }
-
-        .log-item:last-child { border-bottom: none; }
-
-        .log-time {
-            color: rgba(232, 200, 138, 0.4);
-            flex-shrink: 0;
-            font-size: 10px;
-        }
-
-        .log-info { color: #8fb8d8; }
-        .log-success { color: #a8c890; }
-        .log-warning { color: #e8c88a; }
-        .log-error { color: #e89a8a; }
-
-        /* ============================================
-           EMPTY STATE
-           ============================================ */
-        .empty {
-            text-align: center;
-            padding: 80px 20px;
-            border: 1px dashed var(--line);
-            border-radius: 8px;
-        }
-
-        .empty-icon {
-            width: 60px; height: 60px;
-            margin: 0 auto 20px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--cream-2), var(--paper));
-            border: 1px solid var(--gold);
-            display: flex; align-items: center; justify-content: center;
-            color: var(--gold);
-            font-size: 22px;
-        }
-
-        .empty h4 {
-            font-family: 'Fraunces', serif;
-            font-size: 20px;
-            font-weight: 500;
-            color: var(--plum);
-            margin-bottom: 8px;
-            font-style: italic;
-        }
-
-        .empty p {
-            font-size: 13px;
-            color: var(--ink-mute);
-            letter-spacing: 0.2px;
-        }
-
-        /* ============================================
-           MODAL
-           ============================================ */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(26, 16, 22, 0.75);
-            backdrop-filter: blur(10px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 300;
-            padding: 20px;
-        }
-
-        .modal-overlay.active { display: flex; }
-
-        .modal-card {
-            background: var(--paper);
-            border-radius: 6px;
-            width: 100%;
-            max-width: 500px;
-            overflow: hidden;
-            box-shadow: 0 40px 100px -20px rgba(26, 16, 22, 0.7);
-            border: 1px solid var(--gold);
-            position: relative;
-        }
-
-        .modal-card::before {
-            content: "";
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--gold), var(--terra), var(--rose));
-        }
-
-        .modal-head {
-            padding: 26px 30px 22px;
-            border-bottom: 1px solid var(--line);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .modal-head h3 {
-            font-family: 'Fraunces', serif;
-            font-size: 24px;
-            font-weight: 500;
-            letter-spacing: -0.6px;
-            color: var(--plum);
-        }
-
-        .modal-head h3 em {
-            font-style: italic;
-            color: var(--wine);
-        }
-
-        .modal-close {
-            width: 34px; height: 34px;
-            border-radius: 50%;
-            border: 1px solid var(--line);
-            background: transparent;
-            color: var(--ink-soft);
-            cursor: pointer;
-            display: flex; align-items: center; justify-content: center;
-            transition: all 0.2s;
-        }
-
-        .modal-close:hover {
-            background: var(--plum);
-            color: var(--cream);
-            border-color: var(--plum);
-        }
-
-        .modal-body {
-            padding: 26px 30px 30px;
-        }
-
-        .field { margin-bottom: 18px; }
-
-        .field label {
-            display: block;
-            font-family: 'DM Mono', monospace;
-            font-size: 10px;
-            letter-spacing: 1.8px;
-            text-transform: uppercase;
-            color: var(--ink-mute);
-            font-weight: 500;
-            margin-bottom: 8px;
-        }
-
-        .inp {
-            width: 100%;
-            padding: 12px 16px;
-            background: var(--cream);
-            border: 1px solid var(--line);
-            border-radius: 4px;
-            color: var(--ink);
-            font-family: 'DM Sans', sans-serif;
-            font-size: 14px;
-            outline: none;
-            transition: all 0.2s;
-        }
-
-        .inp:focus {
-            border-color: var(--gold);
-            background: var(--paper);
-            box-shadow: 0 0 0 3px rgba(201, 150, 74, 0.15);
-        }
-
-        .inp::placeholder { color: var(--ink-mute); opacity: 0.6; }
-
-        textarea.inp { resize: vertical; font-family: 'DM Mono', monospace; font-size: 12px; }
-
-        .modal-foot {
-            display: flex;
-            gap: 10px;
-            justify-content: flex-end;
-            margin-top: 24px;
-            padding-top: 22px;
-            border-top: 1px solid var(--line);
-        }
-
-        .modal-foot .btn { padding: 11px 22px; }
-
-        /* ============================================
-           FOOTER
-           ============================================ */
-        .site-footer {
-            background: var(--plum);
-            color: var(--cream);
-            padding: 50px 0 0;
-            margin-top: 20px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .site-footer::before {
-            content: "";
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--gold), transparent);
-        }
-
-        .footer-inner {
-            max-width: 1440px;
-            margin: 0 auto;
-            padding: 0 28px;
-        }
-
-        .footer-top {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr 1fr;
-            gap: 60px;
-            padding-bottom: 44px;
-            border-bottom: 1px solid rgba(201, 150, 74, 0.15);
-        }
-
-        .footer-brand h3 {
-            font-family: 'Fraunces', serif;
-            font-size: 32px;
-            font-weight: 500;
-            letter-spacing: -1px;
-            color: var(--gold-light);
-            font-style: italic;
-            margin-bottom: 10px;
-        }
-
-        .footer-brand p {
-            font-size: 13px;
-            line-height: 1.7;
-            color: rgba(244, 237, 224, 0.55);
-            max-width: 380px;
-        }
-
-        .footer-col h5 {
-            font-family: 'DM Mono', monospace;
-            font-size: 10px;
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-            color: var(--gold);
-            font-weight: 500;
-            margin-bottom: 16px;
-        }
-
-        .footer-col p {
-            font-size: 13px;
-            color: rgba(244, 237, 224, 0.7);
-            line-height: 1.8;
-        }
-
-        .footer-col p b {
-            color: var(--gold-light);
-            font-family: 'Fraunces', serif;
-            font-style: italic;
-            font-size: 15px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-        }
-
-        .footer-bottom {
-            padding: 26px 0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 14px;
-        }
-
-        .footer-copy {
-            font-family: 'DM Mono', monospace;
-            font-size: 10.5px;
-            letter-spacing: 1.5px;
-            color: rgba(244, 237, 224, 0.4);
-            text-transform: uppercase;
-        }
-
-        .footer-credit {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-family: 'DM Mono', monospace;
-            font-size: 10.5px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: rgba(244, 237, 224, 0.5);
-        }
-
-        .footer-credit .heart {
-            color: var(--rose);
-            font-size: 11px;
-        }
-
-        .footer-credit b {
-            font-family: 'Fraunces', serif;
-            font-size: 15px;
-            letter-spacing: 1px;
-            font-weight: 700;
-            font-style: italic;
-            color: var(--gold-light);
-            text-transform: none;
-            padding: 0 6px;
-            border-bottom: 1px solid var(--gold);
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0c0a">
+<title>JXE GLORY • Live Indexer & Control Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+:root{
+  --bg:#0b0c0a;--panel:#131411;--panel2:#0e0f0c;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15);
+  --text:#f5f2eb;--dim:#9ca396;--muted:#6d7367;--gold:#e2c06d;--bone:#d6c7a1;--green:#34d399;--cyan:#4bd8d0;--amber:#fbbf24;--red:#f87171
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Segoe UI,Arial,sans-serif}
+body{min-height:100vh;background:radial-gradient(ellipse at 12% 0%,rgba(226,192,109,.075),transparent 40%),radial-gradient(ellipse at 88% 12%,rgba(52,211,153,.055),transparent 36%),linear-gradient(160deg,#090a08,#11120e 52%,#0b0c0a);background-attachment:fixed;color:var(--text);font-size:13.5px;line-height:1.5}
+button,input,a{font:inherit}button{cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 18px 60px}
+
+/* Topbar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-bottom:18px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:13px;border:1px solid rgba(226,192,109,.4);background:#0c0d0a;overflow:hidden;box-shadow:0 0 24px rgba(226,192,109,.15);flex-shrink:0}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.brand h1{font-size:18px;font-weight:900;letter-spacing:.5px;color:#fffbf4}
+.brand h1 span{color:var(--gold)}
+.live-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:rgba(52,211,153,.11);border:1px solid rgba(52,211,153,.32);color:var(--green);font:800 10px JetBrains Mono,monospace;letter-spacing:.7px}
+.live-pill i{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.brand p{color:var(--dim);font-size:11.5px;margin-top:2px}
+.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line2);border-radius:10px;background:#171814;color:var(--text);padding:8px 13px;font-size:12px;font-weight:750;display:inline-flex;align-items:center;gap:7px;text-decoration:none;transition:.18s}
+.btn:hover{border-color:rgba(226,192,109,.5);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,#fffbf4,#d6c7a1);color:#14140f;border-color:rgba(255,251,244,.8);font-weight:900}
+.btn.danger{color:#fca5a5;border-color:rgba(248,113,113,.3)}
+.btn.small{padding:6px 10px;font-size:11px;border-radius:8px}
+
+/* Overview Metrics */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.stat{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:15px;padding:16px;background:linear-gradient(155deg,#171813,#10110d);box-shadow:0 16px 36px rgba(0,0,0,.35)}
+.stat::after{content:"";position:absolute;inset:0 auto 0 -80%;width:42%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.04),transparent);animation:sheen 7s ease-in-out infinite}
+@keyframes sheen{0%,60%,100%{left:-80%}30%{left:140%}}
+.stat .label{font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:var(--dim);font-weight:800}
+.stat .value{font:900 26px/1.2 JetBrains Mono,monospace;color:#fffbf4;margin-top:6px}
+.stat .value.gold{color:var(--gold)}.stat .value.green{color:var(--green)}.stat .value.cyan{color:var(--cyan)}
+.stat .hint{font-size:11px;color:var(--muted);margin-top:4px}
+
+/* Guild Hero + Weekly Chart Section */
+.guild-analytics{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;margin-bottom:18px}
+.panel{border:1px solid var(--line);border-radius:16px;padding:17px;background:linear-gradient(155deg,#161713,#10110e);box-shadow:0 18px 42px rgba(0,0,0,.4);min-width:0}
+.panel.gold-edge{border-color:rgba(226,192,109,.28)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:13px;border-bottom:1px solid var(--line)}
+.panel-head h2{font-size:13px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#fffbf4;display:flex;align-items:center;gap:8px}
+.panel-head h2 i{color:var(--gold)}
+
+/* Guild Indexer Rows (Name first -> Guild ID below) */
+.guild-indexer-list{display:grid;gap:10px}
+.gi-card{border:1px solid var(--line);border-radius:13px;padding:13px;background:#0e0f0c;transition:.2s}
+.gi-card:hover{border-color:rgba(226,192,109,.34)}
+.gi-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gi-left{display:flex;align-items:center;gap:11px;min-width:0}
+.gi-av{width:46px;height:46px;border-radius:11px;border:1px solid rgba(226,192,109,.38);background:#090a08;position:relative;overflow:hidden;flex-shrink:0}
+.gi-av img{width:100%;height:100%;object-fit:cover;display:block}
+.gi-av span{position:absolute;bottom:1px;right:1px;font:900 8px JetBrains Mono,monospace;padding:1px 4px;border-radius:4px;background:rgba(0,0,0,.85);color:var(--gold);border:1px solid rgba(226,192,109,.35)}
+.gi-name{font-size:15px;font-weight:900;color:#fffbf4;line-height:1.25}
+.gi-id{font:700 10.5px JetBrains Mono,monospace;color:var(--gold);margin-top:2px}
+.gi-meta{font-size:10px;color:var(--dim);margin-top:2px}
+.gi-right{text-align:right}
+.gi-glory-lbl{font-size:9px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:800}
+.gi-glory-val{font:900 18px JetBrains Mono,monospace;color:var(--gold)}
+.gi-glory-sub{font:700 10.5px JetBrains Mono,monospace;color:var(--green)}
+.gi-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:11px;padding-top:10px;border-top:1px solid var(--line)}
+.gi-num .k{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:800}
+.gi-num .v{font:800 12px JetBrains Mono,monospace;color:#fffbf4;margin-top:2px}
+
+/* Weekly Glory Chart */
+.chart-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:11px}
+.ckpi{padding:9px 10px;border-radius:10px;background:#0b0c09;border:1px solid var(--line)}
+.ckpi .l{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.ckpi .v{font:900 14px JetBrains Mono,monospace;color:#fffbf4;margin-top:2px}
+.ckpi .v.up{color:var(--green)}.ckpi .v.gold{color:var(--gold)}
+.cbars{display:grid;gap:7px;margin-bottom:12px}
+.cbar-row{display:grid;grid-template-columns:92px 1fr 82px;align-items:center;gap:8px;font-size:10.5px}
+.cbar-row .lbl{color:var(--dim);font-weight:700}
+.cbar-track{height:8px;border-radius:99px;background:#0a0b08;border:1px solid var(--line);overflow:hidden}
+.cbar-fill{height:100%;border-radius:inherit;transition:width .5s ease}
+.cbar-row .val{text-align:right;font:700 11px JetBrains Mono,monospace;color:#fffbf4}
+.chart-svg-box{background:#0b0c09;border:1px solid var(--line);border-radius:11px;padding:10px 10px 6px}
+.chart-svg-box svg{width:100%;height:112px;display:block}
+.chart-foot{display:flex;justify-content:space-between;font:700 9.5px JetBrains Mono,monospace;color:var(--muted);margin-top:4px}
+
+/* Main Content: Indexer Accounts + Activity Log */
+.content{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.95fr);gap:14px}
+.filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ftab{padding:5px 10px;border-radius:8px;background:#0e0f0c;border:1px solid var(--line);color:var(--dim);font-size:11px;font-weight:750}
+.ftab.active{background:rgba(226,192,109,.15);border-color:rgba(226,192,109,.45);color:var(--gold)}
+.search{width:min(220px,100%);background:#0b0c0a;border:1px solid var(--line2);border-radius:9px;color:var(--text);padding:7px 11px;outline:none;font-size:12px}
+.search:focus{border-color:var(--gold)}
+.account-list{display:grid;gap:10px}
+.account{border:1px solid var(--line);border-radius:13px;background:#0e0f0c;padding:13px;transition:.2s}
+.account:hover{border-color:rgba(226,192,109,.38);transform:translateY(-1px)}
+.acc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.acc-name{font-size:14.5px;font-weight:900;color:#fffbf4}
+.acc-sub{font:700 10.5px JetBrains Mono,monospace;color:var(--gold);margin-top:2px}
+.acc-id{font:10.5px JetBrains Mono,monospace;color:var(--dim);margin-top:2px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 9px;font:800 9.5px JetBrains Mono,monospace;letter-spacing:.5px;background:rgba(52,211,153,.11);color:var(--green);border:1px solid rgba(52,211,153,.3);white-space:nowrap}
+.pill.match{background:rgba(75,216,208,.12);color:var(--cyan);border-color:rgba(75,216,208,.35)}
+.pill.warn{background:rgba(251,191,36,.12);color:var(--amber);border-color:rgba(251,191,36,.32)}
+.pill.off{background:rgba(248,113,113,.13);color:var(--red);border-color:rgba(248,113,113,.32)}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.acc-stats{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--dim);font-size:11px;margin:10px 0}
+.acc-stats b{color:#fffbf4;font-family:JetBrains Mono,monospace}
+.bar{height:5px;border-radius:99px;background:#1a1b16;overflow:hidden}
+.bar span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#c89d3c,#e2c06d,#34d399);transition:width .5s}
+.acc-actions{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+
+/* Logs */
+.logs{display:grid;gap:4px;max-height:660px;overflow:auto;padding-right:4px}
+.log{display:grid;grid-template-columns:58px 1fr;gap:8px;border-bottom:1px solid rgba(255,255,255,.04);padding:7px 6px;border-radius:6px;font:11px/1.45 JetBrains Mono,monospace}
+.log:hover{background:rgba(255,255,255,.025)}
+.log time{font-size:10px;color:var(--muted)}
+.log.info{color:#cbd2c4}.log.success{color:var(--green)}.log.warning{color:var(--amber)}.log.error{color:var(--red)}
+.empty{padding:30px 14px;text-align:center;color:var(--muted);border:1px dashed var(--line2);border-radius:12px}
+
+/* Launch / Add Modals */
+.overlay{position:fixed;inset:0;z-index:20;display:none;place-items:center;background:rgba(5,6,5,.82);backdrop-filter:blur(8px);padding:16px}
+.overlay.show{display:grid}
+.dialog{width:min(420px,100%);padding:22px;border:1px solid var(--line2);border-radius:18px;background:linear-gradient(160deg,#181914,#10110d);box-shadow:0 28px 80px rgba(0,0,0,.75)}
+.dialog h3{margin:0 0 14px;font-size:16px;color:#fffbf4;display:flex;align-items:center;gap:8px}
+.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:10.5px;color:var(--dim);font-weight:800;text-transform:uppercase;letter-spacing:.7px}
+.field input{width:100%;border:1px solid var(--line2);border-radius:10px;background:#0b0c09;padding:10px 12px;color:#fffbf4;outline:none}.field input:focus{border-color:var(--gold)}
+.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}
+.toasts{position:fixed;right:16px;top:16px;z-index:40;display:grid;gap:8px}
+.toast{padding:11px 14px;border-radius:11px;background:#161713;border:1px solid var(--line2);color:#fffbf4;font-size:12px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast.error{border-color:rgba(248,113,113,.45);color:#fca5a5}.toast.success{border-color:rgba(52,211,153,.45);color:var(--green)}
+
+@media(max-width:940px){.guild-analytics,.content{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.wrap{padding:14px 12px 44px}.gi-nums{grid-template-columns:repeat(2,1fr)}.chart-kpis{grid-template-columns:1fr}.cbar-row{grid-template-columns:72px 1fr 68px}}
+</style>
 </head>
 <body>
-    <!-- MARQUEE -->
-    <div class="marquee">
-        <div class="marquee-track">
-            <span class="marquee-item"><i class="fa-solid fa-star star"></i> Designed &amp; Engineered by <b>CSR YEAMIN</b></span>
-            <span class="marquee-item"><i class="fa-solid fa-star star"></i> CSR YEAMIN · Level Up Bot · Premium Edition</span>
-            <span class="marquee-item"><i class="fa-solid fa-star star"></i> Crafted with precision by <b>CSR YEAMIN</b></span>
-            <span class="marquee-item"><i class="fa-solid fa-star star"></i> Safe Multi-Match Engine · Live Monitoring</span>
-            <span class="marquee-item"><i class="fa-solid fa-star star"></i> Designed &amp; Engineered by <b>CSR YEAMIN</b></span>
-            <span class="marquee-item"><i class="fa-solid fa-star star"></i> CSR YEAMIN · Level Up Bot · Premium Edition</span>
-            <span class="marquee-item"><i class="fa-solid fa-star star"></i> Crafted with precision by <b>CSR YEAMIN</b></span>
-            <span class="marquee-item"><i class="fa-solid fa-star star"></i> Safe Multi-Match Engine · Live Monitoring</span>
-        </div>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo"><img src="../assets/guild-emblem.png?v=3" alt=""></div>
+      <div>
+        <div class="brand-row"><h1>JXE <span>GLORY INDEXER</span></h1><span class="live-pill"><i></i>LIVE</span></div>
+        <p>Live clan telemetry, weekly glory growth chart &amp; bot match indexer</p>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn" href="/dashboard"><i class="fa-solid fa-shield-halved"></i>Guild Panel</a>
+      <button class="btn" id="pause-all"><i class="fa-solid fa-pause"></i>Pause all</button>
+      <button class="btn" id="refresh"><i class="fa-solid fa-rotate"></i><span id="refresh-label">Refresh</span></button>
+      <button class="btn primary" id="add-account"><i class="fa-solid fa-plus"></i>Add account</button>
+    </div>
+  </header>
+
+  <section class="grid" aria-label="Overview">
+    <article class="stat"><div class="label">Online / Bots</div><div class="value" id="s-accounts">—</div><div class="hint" id="s-online-hint">Loading workers…</div></article>
+    <article class="stat"><div class="label">Matches Done</div><div class="value green" id="s-matches">—</div><div class="hint" id="s-started-hint">Started: 0</div></article>
+    <article class="stat"><div class="label">Active UDP Matches</div><div class="value cyan" id="s-active">—</div><div class="hint">Parallel slots running</div></article>
+    <article class="stat"><div class="label">Glory &amp; Weekly Gain</div><div class="value gold" id="s-exp">—</div><div class="hint" id="s-rate">Loading stats…</div></article>
+  </section>
+
+  <section class="guild-analytics">
+    <div class="panel gold-edge">
+      <div class="panel-head">
+        <h2><i class="fa-solid fa-trophy"></i>Guild Indexer (Name &amp; Guild ID)</h2>
+        <span style="font:700 10.5px JetBrains Mono,monospace;color:var(--dim)" id="g-count-lbl">0 Guilds</span>
+      </div>
+      <div class="guild-indexer-list" id="guild-indexer-list">
+        <div class="empty">Waiting for active guild data…</div>
+      </div>
     </div>
 
-    <div class="container">
-        <!-- HERO -->
-        <header class="hero">
-            <div class="hero-left">
-                <div class="eyebrow">Level Up Bot · Edition 2.0</div>
-                <h1>CSR YEAMIN<br><em>Level Up Bot</em></h1>
-                <p class="hero-sub">
-                    A refined dashboard for monitoring live accounts, tracking EXP gains, and orchestrating matches — <span class="hl">engineered with care</span> by CSR YEAMIN.
-                </p>
-            </div>
-            <div class="hero-right">
-                <div class="credit-seal">
-                    <div class="seal-mark">C</div>
-                    <div class="seal-text">
-                        <span class="label">Created By</span>
-                        <span class="name">CSR YEAMIN</span>
-                    </div>
-                </div>
-                <div class="hero-actions">
-                    <button class="btn btn-ghost" onclick="fetchStats()"><i class="fa-solid fa-rotate"></i> Refresh</button>
-                    <button class="btn btn-solid" onclick="openAddModal()"><i class="fa-solid fa-plus"></i> Add Account</button>
-                </div>
-            </div>
-        </header>
-
-        <!-- STATS -->
-        <div class="stats">
-            <div class="stat">
-                <div class="stat-index">01 / Accounts</div>
-                <div class="stat-num" id="stat-total-accounts">0</div>
-                <div class="stat-label">Active accounts running</div>
-            </div>
-            <div class="stat">
-                <div class="stat-index">02 / EXP Earned</div>
-                <div class="stat-num accent-sage" id="stat-total-exp">+0</div>
-                <div class="stat-label">Total experience gained</div>
-            </div>
-            <div class="stat">
-                <div class="stat-index">03 / Matches</div>
-                <div class="stat-num accent-terra" id="stat-total-matches">0</div>
-                <div class="stat-label">Completed match runs</div>
-            </div>
-            <div class="stat">
-                <div class="stat-index">04 / Uptime</div>
-                <div class="stat-num accent-wine" id="stat-uptime">00:00:00</div>
-                <div class="stat-label">Bot has been live</div>
-            </div>
-        </div>
-
-        <!-- MAIN LAYOUT -->
-        <div class="layout">
-            <!-- ACCOUNTS -->
-            <section>
-                <div class="section-head">
-                    <h2 class="section-title">Active <em>Accounts</em></h2>
-                    <span class="section-tag" id="acc-count">0 units</span>
-                </div>
-                <div class="accounts" id="accounts-container">
-                    <div class="empty">
-                        <div class="empty-icon"><i class="fa-solid fa-circle-notch fa-spin"></i></div>
-                        <h4>Loading active accounts</h4>
-                        <p>Please wait a moment...</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- LOG PANEL -->
-            <aside class="log-panel">
-                <div class="log-head">
-                    <div class="log-head-title">
-                        <i class="fa-solid fa-feather-pointed"></i>
-                        The Journal
-                    </div>
-                    <span class="live-badge"><span class="live-dot"></span> Live</span>
-                </div>
-                <div class="log-stream" id="log-stream"></div>
-            </aside>
-        </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h2><i class="fa-solid fa-chart-area"></i>Weekly Glory Growth Chart</h2>
+        <span style="font:700 10.5px JetBrains Mono,monospace;color:var(--green)" id="chart-live-tag">LIVE SYNC</span>
+      </div>
+      <div id="glory-chart-panel">
+        <div class="empty">Collecting clan baseline &amp; weekly glory curve…</div>
+      </div>
     </div>
+  </section>
 
-    <!-- SITE FOOTER -->
-    <footer class="site-footer">
-        <div class="footer-inner">
-            <div class="footer-top">
-                <div class="footer-brand">
-                    <h3>CSR YEAMIN</h3>
-                    <p>A precision-built Level Up Bot dashboard — crafted for enthusiasts who value elegance, reliability, and live monitoring. Every pixel designed with intention.</p>
-                </div>
-                <div class="footer-col">
-                    <h5>Designed By</h5>
-                    <p><b>CSR YEAMIN</b><br>Creative Developer &amp; UI Architect<br>Edition 2.0 · Premium</p>
-                </div>
-                <div class="footer-col">
-                    <h5>System</h5>
-                    <p>Safe Multi-Match Engine<br>Real-time EXP tracking<br>Always live · Always accurate</p>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <div class="footer-copy">© 2025 CSR YEAMIN · All Rights Reserved</div>
-                <div class="footer-credit">
-                    Crafted with <i class="fa-solid fa-heart heart"></i> by <b>CSR YEAMIN</b>
-                </div>
-            </div>
+  <main class="content">
+    <section class="panel">
+      <div class="panel-head">
+        <h2><i class="fa-solid fa-robot"></i>Bot Accounts</h2>
+        <div class="filters">
+          <button class="ftab active" data-filter="all">All</button>
+          <button class="ftab" data-filter="match">In Match</button>
+          <button class="ftab" data-filter="search">Searching</button>
+          <button class="ftab" data-filter="paused">Paused</button>
+          <input class="search" id="search" placeholder="Search name / guild / UID">
         </div>
-    </footer>
+      </div>
+      <div class="account-list" id="accounts"><div class="empty">Loading account data…</div></div>
+    </section>
 
-    <!-- MODAL -->
-    <div class="modal-overlay" id="add-modal">
-        <div class="modal-card">
-            <div class="modal-head">
-                <h3>Add <em>New Account</em></h3>
-                <button class="modal-close" onclick="closeAddModal()"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div class="modal-body">
-                <form id="add-acc-form" onsubmit="submitAddAccount(event)">
-                    <div class="field">
-                        <label>Account Type</label>
-                        <select class="inp" id="acc-type" onchange="toggleFormType()">
-                            <option value="guest">Guest Account (UID + Password)</option>
-                            <option value="token">Access Token</option>
-                        </select>
-                    </div>
-                    <div id="guest-fields">
-                        <div class="field">
-                            <label>Guest UID</label>
-                            <input type="text" class="inp" id="acc-uid" placeholder="e.g. 7644913583">
-                        </div>
-                        <div class="field">
-                            <label>Guest Password / Secret</label>
-                            <input type="text" class="inp" id="acc-password" placeholder="e.g. ZERO_GRAVITY_4NM38">
-                        </div>
-                    </div>
-                    <div id="token-fields" style="display:none;">
-                        <div class="field">
-                            <label>Access Token</label>
-                            <textarea class="inp" id="acc-token" rows="3" placeholder="Paste access token here..."></textarea>
-                        </div>
-                    </div>
-                    <div class="modal-foot">
-                        <button type="button" class="btn btn-ghost" onclick="closeAddModal()">Cancel</button>
-                        <button type="submit" class="btn btn-solid"><i class="fa-solid fa-plus"></i> Save &amp; Start</button>
-                    </div>
-                </form>
-            </div>
+    <section class="panel">
+      <div class="panel-head">
+        <h2><i class="fa-solid fa-terminal"></i>Live Activity Log</h2>
+        <button class="btn small" id="clear-logs">Clear</button>
+      </div>
+      <div class="logs" id="logs"><div class="empty">Loading activity…</div></div>
+    </section>
+  </main>
+</div>
+
+<div class="overlay" id="overlay">
+  <form class="dialog" id="account-form">
+    <h3><i class="fa-solid fa-user-plus" style="color:var(--gold)"></i>Add Bot Account</h3>
+    <div class="field"><label for="uid">Account UID</label><input id="uid" autocomplete="off" required></div>
+    <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="off" required></div>
+    <div class="dialog-actions"><button class="btn" type="button" id="cancel">Cancel</button><button class="btn primary" type="submit">Add Bot</button></div>
+  </form>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+let allAccounts = [];
+let allTeams = [];
+let clanMap = {};
+let allPaused = false;
+let activeFilter = "all";
+let clientHistoryFallback = [];
+
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));}
+function toast(msg,type="success"){const n=document.createElement("div");n.className="toast "+type;n.textContent=msg;$("toasts").appendChild(n);setTimeout(()=>n.remove(),3200);}
+async function request(url,options={}){const r=await fetch(url,options);let d;try{d=await r.json()}catch{throw Error("Unreadable server response")};if(!r.ok)throw Error(d.error||"Request failed");return d;}
+
+function getAccountGuildInfo(a){
+  const uid = String(a.uid || "");
+  const auth = String(a.auth_uid || "");
+  for (const t of allTeams) {
+    const ids = new Set([...(t.uids||[]).map(String), ...(t.account_ids||[]).map(String)]);
+    if (ids.has(uid) || (auth && ids.has(auth)) || (a.clan_id && String(a.clan_id) === String(t.clan_id))) {
+      return {
+        clanId: String(t.clan_id || a.clan_id || ""),
+        clanName: (t.clan_info && t.clan_info.clan_name) || t.clan_name || (a.clan_id ? `Guild ${a.clan_id}` : "Solo / Unassigned")
+      };
+    }
+  }
+  const cid = String(a.clan_id || "");
+  const cObj = cid ? clanMap[cid] : null;
+  return {
+    clanId: cid,
+    clanName: (cObj && cObj.clan_name) || (cid ? `Guild ${cid}` : "Standalone Bot")
+  };
+}
+
+function patchHtml(el, nextHtml){
+  if(!el) return;
+  if(el._lastHtml === nextHtml) return;
+  el._lastHtml = nextHtml;
+  el.innerHTML = nextHtml;
+}
+
+function renderGuildIndexer(){
+  const byClan = new Map();
+  allTeams.forEach(t => {
+    const cid = String(t.clan_id || t.guild_id || "");
+    if(!cid) return;
+    if(!byClan.has(cid)) byClan.set(cid, []);
+    byClan.get(cid).push(t);
+  });
+  Object.keys(clanMap).forEach(cid => {
+    if(!byClan.has(cid)) byClan.set(cid, []);
+  });
+
+  $("g-count-lbl").textContent = `${byClan.size} Guild${byClan.size===1?"":"s"}`;
+  if(byClan.size === 0){
+    patchHtml($("guild-indexer-list"), `<div class="empty">No guild connected yet — launch one from Guild Panel.</div>`);
+    renderWeeklyChart(null, 0, 0);
+    return;
+  }
+
+  let primaryClan = null;
+  let totalGroupGlory = 0;
+  let totalMatchesAll = 0;
+  let html = "";
+
+  byClan.forEach((teams, cid) => {
+    const first = teams[0] || {};
+    const cInfo = clanMap[cid] || first.clan_info || {};
+    const name = cInfo.clan_name || first.clan_name || `Guild ${cid}`;
+    const region = String(cInfo.region || first.region || "BD").toUpperCase();
+    const lv = Number(cInfo.level || 1);
+    const members = Number(cInfo.member_count || 0);
+    const cap = Number(cInfo.capacity || 55);
+    const captain = cInfo.captain_uid || "—";
+    const totalG = Number(cInfo.total_glory || 0);
+    const weeklyG = Number(cInfo.weekly_glory || 0);
+    const initW = Number(cInfo.initial_weekly_glory || 0);
+    const gainW = Number(cInfo.weekly_gained || Math.max(0, weeklyG - initW));
+    const grpGlory = teams.reduce((s,t)=>s+Number(t.group_glory||t.total_gained_exp||0), 0);
+    const grpMatches = teams.reduce((s,t)=>s+Number(t.matches_played||0), 0);
+    const grpActive = teams.reduce((s,t)=>s+Number(t.active_matches||0), 0);
+    const aliveBots = teams.reduce((s,t)=>s+Number(t.alive_bots||0), 0);
+    const totBots = teams.reduce((s,t)=>s+Number(t.count||0), 0);
+
+    totalGroupGlory += grpGlory;
+    totalMatchesAll += grpMatches;
+    if(!primaryClan) primaryClan = { cid, cInfo, grpGlory, grpMatches, grpActive };
+
+    html += `
+    <div class="gi-card">
+      <div class="gi-top">
+        <div class="gi-left">
+          <div class="gi-av"><img src="../assets/guild-emblem.png?v=3" alt=""><span>LV.${lv}</span></div>
+          <div style="min-width:0">
+            <div class="gi-name">${esc(name)}</div>
+            <div class="gi-id">Guild ID: ${esc(cid)}</div>
+            <div class="gi-meta">${esc(region)} · ${teams.length} Group${teams.length===1?"":"s"} · Captain ${esc(captain)}</div>
+          </div>
         </div>
+        <div class="gi-right">
+          <div class="gi-glory-lbl">Weekly Glory</div>
+          <div class="gi-glory-val">${(weeklyG || grpGlory).toLocaleString()}</div>
+          <div class="gi-glory-sub">+${(gainW > 0 ? gainW : grpGlory).toLocaleString()} this week</div>
+        </div>
+      </div>
+      <div class="gi-nums">
+        <div class="gi-num"><div class="k">Started Was</div><div class="v">${initW.toLocaleString()}</div></div>
+        <div class="gi-num"><div class="k">Total Clan</div><div class="v">${totalG.toLocaleString()}</div></div>
+        <div class="gi-num"><div class="k">Members</div><div class="v">${members}/${cap}</div></div>
+        <div class="gi-num"><div class="k">Bots / UDP</div><div class="v" style="color:var(--green)">${aliveBots}/${totBots} · ${grpActive} live</div></div>
+      </div>
+    </div>`;
+  });
+
+  patchHtml($("guild-indexer-list"), html);
+  if(primaryClan){
+    renderWeeklyChart(primaryClan.cInfo, totalGroupGlory, totalMatchesAll);
+  }
+}
+
+function renderWeeklyChart(cInfo, fallbackGain, totalMatchesAll){
+  const box = $("glory-chart-panel");
+  if(!cInfo){
+    patchHtml(box, `<div class="empty">No guild selected for weekly chart yet.</div>`);
+    return;
+  }
+  const initW = Number(cInfo.initial_weekly_glory || 0);
+  const curW = Number(cInfo.weekly_glory || 0);
+  const gainW = Number(cInfo.weekly_gained || Math.max(0, curW - initW));
+  const shownNow = curW > 0 ? curW : fallbackGain;
+  const shownGain = gainW > 0 ? gainW : fallbackGain;
+  const hist = Array.isArray(cInfo.history) ? cInfo.history : [];
+
+  const maxB = Math.max(initW, shownNow, shownGain, 1);
+  const pInit = Math.round((initW / maxB) * 100);
+  const pNow = Math.round((shownNow / maxB) * 100);
+  const pGain = shownNow > 0 ? Math.max(4, Math.round((shownGain / maxB) * 100)) : 0;
+
+  let ptsArr = hist.map(p => ({ t: p.time || "", v: Number(p.weekly_glory || p.total_glory || 0) }));
+  if(ptsArr.length < 2){
+    const nowTime = new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+    clientHistoryFallback.push({ t: nowTime, v: shownNow });
+    if(clientHistoryFallback.length > 20) clientHistoryFallback = clientHistoryFallback.slice(-20);
+    ptsArr = clientHistoryFallback.length >= 2
+      ? clientHistoryFallback
+      : [{t:"Start", v:initW}, {t:nowTime, v:shownNow}];
+  }
+  const vals = ptsArr.map(x => x.v);
+  const minV = Math.min(...vals);
+  const maxV = Math.max(...vals, minV + 1);
+  const W = 440, H = 104, PX = 10, PY = 10;
+  const coords = ptsArr.map((p, idx) => {
+    const x = PX + (idx / Math.max(1, ptsArr.length - 1)) * (W - PX * 2);
+    const y = (H - PY) - ((p.v - minV) / (maxV - minV)) * (H - PY * 2);
+    return [x.toFixed(1), y.toFixed(1)];
+  });
+  const line = coords.map((c,i)=>(i===0?"M":"L")+c[0]+" "+c[1]).join(" ");
+  const area = `${line} L ${coords[coords.length-1][0]} ${H} L ${coords[0][0]} ${H} Z`;
+
+  patchHtml(box, `
+    <div class="chart-kpis">
+      <div class="ckpi"><div class="l">Started Glory (Was)</div><div class="v">${initW.toLocaleString()}</div></div>
+      <div class="ckpi"><div class="l">Current Weekly</div><div class="v gold">${shownNow.toLocaleString()}</div></div>
+      <div class="ckpi"><div class="l">This Week Gain</div><div class="v up">+${shownGain.toLocaleString()}</div></div>
     </div>
+    <div class="cbars">
+      <div class="cbar-row"><span class="lbl">Started Was</span><div class="cbar-track"><div class="cbar-fill" style="width:${pInit}%;background:#565a4f"></div></div><span class="val">${initW.toLocaleString()}</span></div>
+      <div class="cbar-row"><span class="lbl">Current Weekly</span><div class="cbar-track"><div class="cbar-fill" style="width:${pNow}%;background:linear-gradient(90deg,#c89d3c,#e2c06d)"></div></div><span class="val">${shownNow.toLocaleString()}</span></div>
+      <div class="cbar-row"><span class="lbl">+Weekly Gain</span><div class="cbar-track"><div class="cbar-fill" style="width:${pGain}%;background:linear-gradient(90deg,#10b981,#34d399)"></div></div><span class="val" style="color:var(--green)">+${shownGain.toLocaleString()}</span></div>
+    </div>
+    <div class="chart-svg-box">
+      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="idx-glory-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e2c06d" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#34d399" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        <path d="${area}" fill="url(#idx-glory-grad)"/>
+        <path d="${line}" fill="none" stroke="#e2c06d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="${coords[coords.length-1][0]}" cy="${coords[coords.length-1][1]}" r="4.2" fill="#34d399"/>
+      </svg>
+      <div class="chart-foot">
+        <span>${esc(ptsArr[0].t || "Start")} (${minV.toLocaleString()})</span>
+        <span>${totalMatchesAll} Matches Logged</span>
+        <span>${esc(ptsArr[ptsArr.length-1].t || "Now")} (${maxV.toLocaleString()})</span>
+      </div>
+    </div>`);
+}
 
-    <script>
-        let startTime = Date.now();
+function accountCard(a){
+  const uid = String(a.uid ?? a.account_id ?? "");
+  const rawSt = String(a.status || "ONLINE").toUpperCase();
+  const paused = !!(a.is_paused || rawSt === "PAUSED");
+  const am = Number(a.active_matches || 0);
+  const mp = Number(a.matches_played ?? a.matches ?? 0);
+  const gInfo = getAccountGuildInfo(a);
 
-        function openAddModal() {
-            document.getElementById('add-modal').classList.add('active');
-        }
+  let pillCls = "";
+  if(paused || rawSt === "OFFLINE" || rawSt === "ERROR") pillCls = "off";
+  else if(am > 0 || rawSt.includes("IN_MATCH")) pillCls = "match";
+  else if(rawSt.includes("CONNECT") || rawSt.includes("JOIN") || rawSt.includes("IN_TEAM")) pillCls = "warn";
 
-        function closeAddModal() {
-            document.getElementById('add-modal').classList.remove('active');
-        }
+  const maxM = (window.maxConcurrent !== undefined) ? Number(window.maxConcurrent) : 0;
+  const label = paused ? "PAUSED" : (am > 0 || rawSt.includes("IN_MATCH") ? (maxM > 0 ? `IN MATCH (${am}/${maxM})` : `IN MATCH (${am} LIVE)`) : rawSt);
+  const lv = Number(a.level) || 1;
+  const exp = Number(a.current_exp ?? a.exp ?? 0);
+  const pct = Math.max(4, Math.min(100, Number(a.progress_pct) || ((exp % 1000) / 10) || (maxM > 0 ? (am * (100 / maxM)) : (am * 10))));
 
-        function toggleFormType() {
-            const type = document.getElementById('acc-type').value;
-            document.getElementById('guest-fields').style.display = type === 'guest' ? 'block' : 'none';
-            document.getElementById('token-fields').style.display = type === 'token' ? 'block' : 'none';
-        }
+  return `
+  <article class="account">
+    <div class="acc-top">
+      <div>
+        <div class="acc-name">${esc(a.nickname || "Player")} · <span style="color:var(--dim);font-size:12px">${esc(gInfo.clanName)}</span></div>
+        ${gInfo.clanId ? `<div class="acc-sub">Guild ID: ${esc(gInfo.clanId)}</div>` : ""}
+        <div class="acc-id">Bot UID ${esc(uid)} · ${esc(a.region || "BD")}${a.last_match_time && a.last_match_time !== "Ready" ? ` · Last Match ${esc(a.last_match_time)}` : ""}</div>
+      </div>
+      <span class="pill ${pillCls}"><i class="dot"></i>${esc(label)}</span>
+    </div>
+    <div class="acc-stats">
+      <span>Level <b>${lv}</b></span>
+      <span>EXP <b>${exp.toLocaleString()}</b></span>
+      <span>Gained <b>+${Number(a.gained_exp || 0).toLocaleString()}</b></span>
+      <span>Matches <b>${mp}${am > 0 ? ` (${am} live)` : ""}</b></span>
+      <span>Likes <b>${Number(a.likes || 0)}</b></span>
+    </div>
+    <div class="bar" title="Activity / EXP progress"><span style="width:${pct}%"></span></div>
+    <div class="acc-actions">
+      <button class="btn small" data-action="pause" data-uid="${esc(uid)}">${paused ? "Resume" : "Pause"}</button>
+      <button class="btn small" data-action="refresh" data-uid="${esc(uid)}">Refresh</button>
+      <button class="btn small danger" data-action="delete" data-uid="${esc(uid)}" data-auth="${esc(a.auth_uid || "")}">Remove</button>
+    </div>
+  </article>`;
+}
 
-        async function submitAddAccount(e) {
-            e.preventDefault();
-            const type = document.getElementById('acc-type').value;
-            let payload = {};
-            if (type === 'guest') {
-                const uid = document.getElementById('acc-uid').value.trim();
-                const password = document.getElementById('acc-password').value.trim();
-                if (!uid || !password) return alert('Please enter both UID and Password');
-                payload = { uid, password };
-            } else {
-                const token = document.getElementById('acc-token').value.trim();
-                if (!token) return alert('Please enter token');
-                payload = { token };
-            }
+function renderAccounts(){
+  const q = $("search").value.trim().toLowerCase();
+  const rows = allAccounts.filter(a => {
+    const rawSt = String(a.status || "").toUpperCase();
+    const paused = !!(a.is_paused || rawSt === "PAUSED");
+    const am = Number(a.active_matches || 0);
+    if(activeFilter === "match" && !(am > 0 || rawSt.includes("IN_MATCH"))) return false;
+    if(activeFilter === "search" && !rawSt.includes("SEARCH")) return false;
+    if(activeFilter === "paused" && !paused) return false;
+    const g = getAccountGuildInfo(a);
+    return `${a.nickname||""} ${a.uid||""} ${a.auth_uid||""} ${g.clanName} ${g.clanId}`.toLowerCase().includes(q);
+  });
+  patchHtml($("accounts"), rows.length
+    ? rows.map(accountCard).join("")
+    : `<div class="empty">${allAccounts.length ? "No bots match your filter." : "No bot accounts active yet."}</div>`);
+}
 
-            try {
-                const res = await fetch('/api/account/add', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-                const data = await res.json();
-                if (data.status === 'ok') {
-                    closeAddModal();
-                    document.getElementById('add-acc-form').reset();
-                    fetchStats();
-                } else {
-                    alert('Error adding account: ' + (data.error || 'Unknown'));
-                }
-            } catch (err) {
-                alert('Request failed: ' + err);
-            }
-        }
+function renderLogs(logs){
+  const rows = (logs || []).slice(-120).reverse();
+  patchHtml($("logs"), rows.length
+    ? rows.map(x => `<div class="log ${esc(x.type || x.level || "info")}"><time>${esc(x.time || "")}</time><span>${esc(x.message || "")}</span></div>`).join("")
+    : `<div class="empty">No activity yet.</div>`);
+}
 
-        async function deleteAccount(uid) {
-            if (!confirm('Are you sure you want to remove account ' + uid + '?')) return;
-            try {
-                await fetch('/api/account/delete', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ uid })
-                });
-                fetchStats();
-            } catch (err) {
-                console.error(err);
-            }
-        }
+async function load(){
+  try{
+    const [d, td] = await Promise.all([request("/api/stats"), request("/api/teams")]);
+    window.maxConcurrent = (d && d.max_concurrent_matches !== undefined) ? Number(d.max_concurrent_matches) : 0;
+    allAccounts = d.accounts || [];
+    allTeams = (td && td.teams) ? td.teams : [];
+    clanMap = d.clans || {};
 
-        async function refreshAccountInfo(uid) {
-            try {
-                await fetch('/api/account/refresh', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ uid })
-                });
-                fetchStats();
-            } catch (err) {
-                console.error(err);
-            }
-        }
+    const totalAccs = Number(d.total_accounts || allAccounts.length);
+    const totalOnline = Number(d.total_online || 0);
+    $("s-accounts").textContent = `${totalOnline}/${totalAccs}`;
+    $("s-online-hint").textContent = `${totalAccs} registered · ${Number(d.team_size || 0)} in squad`;
+    $("s-matches").textContent = Number(d.total_matches || 0).toLocaleString();
+    $("s-started-hint").textContent = `Started: ${Number(d.total_matches_started || 0).toLocaleString()} (${Number(d.matches_per_hour || 0)}/h)`;
+    $("s-active").textContent = Number(d.total_active_matches || 0).toLocaleString();
 
-        async function fetchStats() {
-            try {
-                const res = await fetch('/api/stats');
-                const data = await res.json();
+    const firstClan = Object.values(clanMap)[0] || {};
+    const wkGain = Number(firstClan.weekly_gained || 0);
+    $("s-exp").textContent = `${Number(d.total_glory || 0).toLocaleString()} G`;
+    $("s-rate").textContent = `${Number(d.exp_per_hour || 0).toLocaleString()} EXP/h · +${wkGain.toLocaleString()} wk · up ${Math.floor((d.uptime || 0)/3600)}h`;
 
-                document.getElementById('stat-total-accounts').innerText = data.total_accounts;
-                document.getElementById('stat-total-exp').innerText = '+' + data.total_gained_exp.toLocaleString();
-                document.getElementById('stat-total-matches').innerText = data.total_matches;
-                document.getElementById('acc-count').innerText = data.accounts.length + ' units';
+    allPaused = allAccounts.length > 0 && allAccounts.every(a => a.is_paused || String(a.status || "").toUpperCase() === "PAUSED");
+    $("pause-all").innerHTML = allPaused ? '<i class="fa-solid fa-play"></i>Resume all' : '<i class="fa-solid fa-pause"></i>Pause all';
 
-                const container = document.getElementById('accounts-container');
-                if (data.accounts.length === 0) {
-                    container.innerHTML = `
-                        <div class="empty">
-                            <div class="empty-icon"><i class="fa-solid fa-seedling"></i></div>
-                            <h4>No active accounts</h4>
-                            <p>Click "Add Account" to deploy your first bot</p>
-                        </div>
-                    `;
-                } else {
-                    container.innerHTML = data.accounts.map(acc => {
-                        const gainedExp = acc.gained_exp || 0;
-                        const isMatch = acc.status === 'IN_MATCH';
-                        const statusClass = isMatch ? 'match' : 'online';
-                        const statusText = isMatch ? `In Match · ${acc.active_matches}` : 'Online';
-                        const fillPct = Math.min(100, Math.max(8, (acc.current_exp % 1000) / 10));
-                        const initial = (acc.nickname || 'A').charAt(0).toUpperCase();
+    renderGuildIndexer();
+    renderAccounts();
+    renderLogs(d.logs);
+  }catch(e){
+    $("s-rate").textContent = "Connection issue";
+    if(!allAccounts.length){
+      $("accounts").innerHTML = `<div class="empty">Could not load dashboard data. ${esc(e.message)} <button class="btn small" onclick="load()">Try again</button></div>`;
+    }
+  }
+}
 
-                        return `
-                            <div class="acc">
-                                <div class="acc-head">
-                                    <div class="acc-id-group">
-                                        <div class="acc-avatar">${initial}</div>
-                                        <div class="acc-info">
-                                            <div class="acc-name">
-                                                ${escapeHtml(acc.nickname)}
-                                                <span class="acc-region">${acc.region || 'BD'}</span>
-                                            </div>
-                                            <div class="acc-uid">UID · ${acc.uid}</div>
-                                        </div>
-                                    </div>
-                                    <div class="acc-status ${statusClass}">
-                                        <span class="status-dot"></span>
-                                        <span>${statusText}</span>
-                                    </div>
-                                </div>
+async function act(action,uid,auth=""){
+  try{
+    if(action === "delete" && !confirm(`Remove account ${uid}?`)) return;
+    const path = {pause:"/api/account/pause", refresh:"/api/account/refresh", delete:"/api/account/delete"}[action];
+    const payload = action === "delete" ? {uid, auth_uid: auth} : {uid};
+    await request(path, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)});
+    toast(action==="delete" ? "Account removed" : action==="pause" ? "Pause state changed" : "Account refresh requested");
+    setTimeout(load, 350);
+  }catch(e){ toast(e.message, "error"); }
+}
 
-                                <div class="acc-exp">
-                                    <div class="exp-cell">
-                                        <div class="exp-lbl">Initial</div>
-                                        <div class="exp-val">${acc.initial_exp.toLocaleString()}</div>
-                                    </div>
-                                    <div class="exp-cell">
-                                        <div class="exp-lbl">Current</div>
-                                        <div class="exp-val">${acc.current_exp.toLocaleString()}</div>
-                                    </div>
-                                    <div class="exp-cell">
-                                        <div class="exp-lbl">Gained</div>
-                                        <div class="exp-val gained"><span class="plus">+</span>${gainedExp.toLocaleString()}</div>
-                                    </div>
-                                </div>
+document.addEventListener("click", e => {
+  const f = e.target.closest(".ftab");
+  if(f){
+    document.querySelectorAll(".ftab").forEach(x => x.classList.remove("active"));
+    f.classList.add("active");
+    activeFilter = f.dataset.filter || "all";
+    renderAccounts();
+    return;
+  }
+  const b = e.target.closest("[data-action]");
+  if(b) act(b.dataset.action, b.dataset.uid, b.dataset.auth || "");
+});
 
-                                <div class="acc-level">
-                                    <div class="level-header">
-                                        <span class="level-lvl"><span>Level</span>${acc.level}</span>
-                                        <span class="level-matches">${acc.matches_played} matches</span>
-                                    </div>
-                                    <div class="level-track">
-                                        <div class="level-fill" style="width:${fillPct}%"></div>
-                                    </div>
-                                </div>
+$("search").addEventListener("input", renderAccounts);
+$("refresh").onclick = async () => {
+  $("refresh-label").textContent = "Syncing…";
+  await load();
+  $("refresh-label").textContent = "Refresh";
+};
+$("pause-all").onclick = async () => { try{ await request("/api/account/pause_all", {method:"POST"}); toast("Pause state updated"); load(); }catch(e){ toast(e.message,"error"); } };
+$("clear-logs").onclick = async () => { try{ await request("/api/logs/clear", {method:"POST"}); toast("Activity log cleared"); load(); }catch(e){ toast(e.message,"error"); } };
+$("add-account").onclick = () => $("overlay").classList.add("show");
+$("cancel").onclick = () => $("overlay").classList.remove("show");
+$("overlay").onclick = e => { if(e.target.id === "overlay") $("overlay").classList.remove("show"); };
+$("account-form").onsubmit = async e => {
+  e.preventDefault();
+  try{
+    await request("/api/account/add", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({uid:$("uid").value.trim(), password:$("password").value})});
+    $("overlay").classList.remove("show");
+    e.target.reset();
+    toast("Account submitted");
+    setTimeout(load, 500);
+  }catch(err){ toast(err.message, "error"); }
+};
 
-                                <div class="acc-foot">
-                                    <span class="last-match">Last · <b>${acc.last_match_time || 'Running...'}</b></span>
-                                    <div class="actions">
-                                        <button class="act-btn" title="Refresh Profile/EXP" onclick="refreshAccountInfo('${acc.uid}')"><i class="fa-solid fa-rotate"></i></button>
-                                        <button class="act-btn del" title="Delete Account" onclick="deleteAccount('${acc.uid}')"><i class="fa-solid fa-trash"></i></button>
-                                    </div>
-                                </div>
-                            </div>
-                        `;
-                    }).join('');
-                }
-
-                const logContainer = document.getElementById('log-stream');
-                logContainer.innerHTML = data.logs.map(log => {
-                    return `<div class="log-item"><span class="log-time">[${log.time}]</span><span class="log-${log.level}">${escapeHtml(log.message)}</span></div>`;
-                }).join('');
-                logContainer.scrollTop = logContainer.scrollHeight;
-
-            } catch (err) {
-                console.error("Failed to fetch stats:", err);
-            }
-        }
-
-        function escapeHtml(text) {
-            if (!text) return '';
-            return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-        }
-
-        setInterval(() => {
-            const sec = Math.floor((Date.now() - startTime) / 1000);
-            const h = String(Math.floor(sec / 3600)).padStart(2, '0');
-            const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
-            const s = String(sec % 60).padStart(2, '0');
-            document.getElementById('stat-uptime').innerText = `${h}:${m}:${s}`;
-        }, 1000);
-
-        fetchStats();
-        setInterval(fetchStats, 2500);
-    </script>
+load();
+setInterval(load, 2000);
+</script>
 </body>
 </html>
