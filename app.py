@@ -65,7 +65,8 @@ from guest_generator import AccountGenerator, build_login_and_data_payloads
 # ==================== CONFIGURATION ====================
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 WEB_HOST = "0.0.0.0"
-WEB_PORT = 20000
+# Railway injects PORT at runtime; keep 20000 as the local fallback.
+WEB_PORT = int(os.environ.get("PORT", "20000"))
 
 ACCOUNTS_FILE = os.path.join(CURRENT_DIR, "accounts.json")
 TOKEN_CACHE_FILE = os.path.join(CURRENT_DIR, "token_cache.json")
