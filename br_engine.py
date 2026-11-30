@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # ===================================================================
-#  JXE BR RANK GLORY BOT (Create  Invite  Accept  PK  In-Game)
+#  RG BR RANK GLORY BOT (Create  Invite  Accept  PK  In-Game)
 # ===================================================================
 import sys, asyncio, httpx, random, json, socket, struct, time, os, uuid
 import itertools, secrets, traceback, base64, collections, math
@@ -26,8 +26,15 @@ except Exception:
 from google_play_scraper import app as play_scraper
 from Crypto.Cipher import AES
 from Crypto.Util.Padding import pad
-from protobuf_decoder.protobuf_decoder import Parser
+try:
+    from protobuf_decoder.protobuf_decoder import Parser
+except ImportError:
+    Parser = None
 from message_ids import MESSAGE_ID_TO_NAME
+def _MOHASIN_nick(uid_str):
+    sup = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
+    return "MOHASIN" + str(uid_str)[-7:].translate(sup)
+
 try:
     import JXETeam_pb2 as JXE_X
     import JXEFF_pb2 as JXE_X2
@@ -185,7 +192,7 @@ def bypass_human_reconnect_delay(attempt):
     if not (SAFE_PLAY_MODE and BYPASS_TIMING_JITTER): return min(attempt * 0.5, 2.0)
     return max(0.05, min(attempt * 0.5, 2.0) + random.uniform(-0.4, 0.7))
 
-# =========================== GUEST GEN (JXE_) ===========================
+# =========================== GUEST GEN (MOHASIN) ===========================
 GEN_uVer = "2018.4.12f1"
 GEN_GameVer = "1.132.21"
 GEN_ReleaseVer = "OB55"
@@ -246,7 +253,7 @@ def _gen_veraddr():
     return Ver, Ob, LoginBp
 
 
-GEN_NAME_PREFIX = "JXE_"        #  naye accounts is prefix se banenge
+GEN_NAME_PREFIX = "MOHASIN"        #  naye accounts is prefix se banenge
 
 
 def _gen_name():
@@ -435,10 +442,10 @@ def _gen_one_account(ver, ob, host):
     AccessTok, OpenId = _gen_accs(Uid, Pwd, ver)
 
     sfx = ''.join(random.choices(string.ascii_lowercase + string.digits, k=4))
-    tag = GEN_NAME_PREFIX.strip().rstrip("_")   # "JXE"
+    tag = GEN_NAME_PREFIX.strip().rstrip("_")   # "MOHASIN"
     candidates = [
-        f"{tag}_{sfx}",      # JXE_1e47   direct ye (server accept karta hai)
-        f"{tag}{sfx}",       # JXE1e47   (fallback)
+        f"{tag}_{sfx}",      # MOHASIN1e47   direct ye (server accept karta hai)
+        f"{tag}{sfx}",       # MOHASIN1e47   (fallback)
         f"vai_{sfx}",        # fallback (proven)
     ]
 
@@ -660,7 +667,7 @@ def _pb(tag, t, color=Colors.WHITE):
         if not isinstance(bot_state, _StubState):
             return
         t_str = datetime.now().strftime("%H:%M:%S")
-        print(f"{color}[{t_str}] [JXE{tag}] {t}{Colors.RESET}", flush=True)
+        print(f"{color}[{t_str}] [RG{tag}] {t}{Colors.RESET}", flush=True)
     except Exception: pass
 
 def print_colored(t, c=Colors.WHITE):
@@ -866,7 +873,7 @@ def cache_get(uid):
                             if jwt:
                                 e = {
                                     'account_id': int(a.get("account_id") or uid),
-                                    'nickname': a.get("nickname") or a.get("name") or f"JXE_{str(uid)[-4:]}",
+                                    'nickname': a.get("nickname") or a.get("name") or _MOHASIN_nick(uid),
                                     'region': a.get("region", "BD"),
                                     'level': int(a.get("level", 2) or 2),
                                     'exp': int(a.get("exp", 48) or 48),
@@ -905,7 +912,7 @@ def cache_get(uid):
                                         if jwt:
                                             e = {
                                                 'account_id': int(a.get("account_id") or uid),
-                                                'nickname': a.get("nickname") or a.get("name") or f"JXE_{str(uid)[-4:]}",
+                                                'nickname': a.get("nickname") or a.get("name") or _MOHASIN_nick(uid),
                                                 'region': tdata.get("region", "BD"),
                                                 'level': int(a.get("level", 2) or 2),
                                                 'exp': int(a.get("exp", 48) or 48),
@@ -1380,7 +1387,7 @@ def get_app_version(region: str = "ID") -> str:
     except Exception:
         return prof["default_client_version"]
 
-# ==================== BR RANKED PACKETS (match.txt / JXE) ====================
+# ==================== BR RANKED PACKETS (match.txt / RG) ====================
 # ==================== BR RANKED PACKET CONSTANTS ====================
 _BRR_14_1 = "088B823F5EADA61E020101000000000000130002001100014F7328B60F0000004676251400000000000000000000000000000000000000ff00000000cacfa16d"
 _BRR_14_3 = (
@@ -1407,7 +1414,7 @@ _BRR_14_11 = (
 )
 
 # ==================== TEAM PACKETS ====================
-def jxe_br_create_team(key, iv, game_version="1.132.21", region="BD"):
+def rg_br_create_team(key, iv, game_version="1.132.21", region="BD"):
     # BR Ranked mode — field 14 uses BRR constants (mode 6)
     reg = str(region or "BD").upper()
     fields = {
@@ -1431,23 +1438,23 @@ def jxe_br_create_team(key, iv, game_version="1.132.21", region="BD"):
             24: OB55_MAP_RESOURCES,
         }
     }
-    return jxe_br_create_packet(jxe_br_create_proto(fields).hex(), _jxe_br_prefix(reg), key, iv)
+    return rg_br_create_packet(rg_br_create_proto(fields).hex(), _rg_br_prefix(reg), key, iv)
 
-def jxe_br_create_proto(fields):
+def rg_br_create_proto(fields):
     """Alias to create_proto for match.txt BR Ranked packets."""
     return create_proto(fields)
 
-def jxe_br_create_packet(hex_data, prefix, key, iv):
+def rg_br_create_packet(hex_data, prefix, key, iv):
     """Alias to create_packet for match.txt BR Ranked packets."""
     return create_packet(hex_data, prefix, key, iv)
 
-def _jxe_br_prefix(region="BD"):
+def _rg_br_prefix(region="BD"):
     reg = str(region).upper() if region else "BD"
     if reg == "IND": return "0514"
     if reg == "BD": return "0519"
     return "0515"
 
-def jxe_br_join_match(account_id, group_id, key, iv, region="BD", game_version="1.132.21"):
+def rg_br_join_match(account_id, group_id, key, iv, region="BD", game_version="1.132.21"):
     """BR Ranked - join match packet."""
     reg = str(region or "BD").upper()
     fields = {1: 4, 2: {1: int(account_id), 3: int(account_id),
@@ -1458,26 +1465,26 @@ def jxe_br_join_match(account_id, group_id, key, iv, region="BD", game_version="
         10: str(group_id), 11: {1: "IDC3", 2: 107, 3: reg},
         13: "en", 16: "374f5219", 20: {1: 21}, 23: "a_6534489873065906362",
         24: "https://dl-sg-production.freefiremobile.com/", 27: {1: 2, 2: 4}}}
-    return jxe_br_create_packet(jxe_br_create_proto(fields).hex(), _jxe_br_prefix(reg), key, iv)
+    return rg_br_create_packet(rg_br_create_proto(fields).hex(), _rg_br_prefix(reg), key, iv)
 
-def jxe_br_start_match(account_id, key, iv, region="BD"):
+def rg_br_start_match(account_id, key, iv, region="BD"):
     """BR Ranked - start match packet."""
     reg = str(region or "BD").upper()
     fields = {1: 9, 2: {1: int(account_id), 7: {1: "IDC3", 2: 410, 3: reg}}}
-    return jxe_br_create_packet(jxe_br_create_proto(fields).hex(), _jxe_br_prefix(reg), key, iv)
+    return rg_br_create_packet(rg_br_create_proto(fields).hex(), _rg_br_prefix(reg), key, iv)
 
-def jxe_br_get_team(account_id, key, iv):
+def rg_br_get_team(account_id, key, iv):
     """BR Ranked - refresh/get team state packet."""
-    return jxe_br_create_packet(jxe_br_create_proto({1: 72, 2: {1: int(account_id)}}).hex(), "0515", key, iv)
+    return rg_br_create_packet(rg_br_create_proto({1: 72, 2: {1: int(account_id)}}).hex(), "0515", key, iv)
 
 # Backward-compatibility aliases
-KaWsAr_create_team = jxe_br_create_team
-KaWsAr_create_proto = jxe_br_create_proto
-KaWsAr_create_packet = jxe_br_create_packet
-_KaWsAr_br_prefix = _jxe_br_prefix
-KaWsAr_join_match = jxe_br_join_match
-KaWsAr_start_match = jxe_br_start_match
-KaWsAr_get_team = jxe_br_get_team
+KaWsAr_create_team = rg_br_create_team
+KaWsAr_create_proto = rg_br_create_proto
+KaWsAr_create_packet = rg_br_create_packet
+_KaWsAr_br_prefix = _rg_br_prefix
+KaWsAr_join_match = rg_br_join_match
+KaWsAr_start_match = rg_br_start_match
+KaWsAr_get_team = rg_br_get_team
 
 # =========================== MAJORLOGIN / GETLOGIN ===========================
 
@@ -1694,8 +1701,11 @@ async def gl_get_login_data(payload, jwt_token, server_url, release_version):
                 for off in [0,64,48,32,80,16,128,8,96]:
                     if off >= len(content): continue
                     try:
-                        from protobuf_decoder.protobuf_decoder import Parser
-                        c = {str(f.id): f for f in Parser().parse(content[off:])}
+                        try:
+                            from protobuf_decoder.protobuf_decoder import Parser as _Parser
+                        except ImportError:
+                            _Parser = None
+                        c = {str(f.id): f for f in _Parser().parse(content[off:])}
                         if c and len(c) >= 3: return c
                     except Exception: pass
         return None
@@ -4308,7 +4318,7 @@ def load_accounts():
 # =========================== MAIN ===========================
 async def main():
     global TEAM_BOTS, USER_GAME_UID, CLAN_ID, AUTO_JOIN_CLAN, GEN_NAME_PREFIX
-    print_colored("JXE BR RANK GLORY BOT")
+    print_colored("RG BR RANK GLORY BOT")
     loop = asyncio.get_running_loop()
 
     async def _ask(prompt: str) -> str:
@@ -4337,11 +4347,11 @@ async def main():
     print_info("Mode: BATTLE ROYALE ONLY")
     print_info(f"GLORY counter resumed: {GLORY_COUNT}")
 
-    #  accounts ensure - kam hain to JXE guest banao
+    #  accounts ensure - kam hain to RG guest banao
     _accs = load_accounts()
     if len(_accs) < TEAM_BOTS:
         _need = TEAM_BOTS - len(_accs)
-        _pfx = await _ask("Bot naam prefix (khali = JXE_): ")
+        _pfx = await _ask("Bot naam prefix (khali = MOHASIN): ")
         if _pfx:
             GEN_NAME_PREFIX = _pfx if _pfx.endswith("_") else _pfx + "_"
         print_info(f"[GEN] accounts {len(_accs)}/{TEAM_BOTS} - {_need} naye {GEN_NAME_PREFIX}xxxx accounts ban rahe...")

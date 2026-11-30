@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-MSN BR RANK GLORY — Non-Active & Fast Guest Account Generator
-Integrated from Guest Generator reference for MSN Web System.
-Default: 4 accounts, MSN prefix, Non-Active mode.
+RG BR RANK GLORY — Non-Active & Fast Guest Account Generator
+Integrated from Guest Generator reference for RG Web System.
+Default: 4 accounts, RIFAT prefix, Non-Active mode.
 """
 
 import hmac
@@ -60,9 +60,9 @@ class Config:
         "SAC": "es", "LK": "en", "VN": "vi", "BR": "pt", "NA": "en"
     }
 
-    BRAND = "MSN"
-    PASSWORD_PREFIX = "MSN"
-    NICK_PREFIX = "MSN"
+    BRAND = "RG"
+    PASSWORD_PREFIX = "RIFAT"
+    NICK_PREFIX = "RIFAT"
 
 
 # Regional IP pools for authentic MajorLogin registration
@@ -242,11 +242,11 @@ def _save_device_entry(uid_key: str, device_id: str, client_ip: str, dev_tuple: 
         pass
 
 
-def generate_random_name(prefix: str = "MSN") -> str:
-    clean_pfx = (prefix or "MSN").strip().rstrip("_")
-    chars = string.ascii_uppercase + string.digits
-    suffix = "".join(random.choices(chars, k=5))
-    return f"{clean_pfx}_{suffix}"
+def generate_random_name(prefix: str = "RIFAT") -> str:
+    clean_pfx = (prefix or "RIFAT").strip().rstrip("_")
+    sup = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
+    suffix = "".join([str(__import__("random").randint(0,9)) for _ in range(7)]).translate(sup)
+    return f"{clean_pfx}{suffix}"
 
 
 def generate_password() -> str:
@@ -649,7 +649,7 @@ class AccountGenerator:
     def create_one(
         cls,
         region: str = "BD",
-        prefix: str = "MSN",
+        prefix: str = "RIFAT",
         session: Optional[requests.Session] = None,
         custom_password: Optional[str] = None,
         output_filename: Optional[str] = None,
@@ -887,17 +887,17 @@ class AccountGenerator:
         cls,
         count: int = 4,
         region: str = "BD",
-        prefix: str = "MSN",
+        prefix: str = "RIFAT",
         active_mode: bool = True,
         callback=None,
     ) -> List[Dict[str, Any]]:
         """
-        Generate multiple accounts (Default: 4 accounts, MSN prefix, Active mode).
+        Generate multiple accounts (Default: 4 accounts, RIFAT prefix, Active mode).
         """
         results: List[Dict[str, Any]] = []
         if callback:
             mode_label = "Active" if active_mode else "Non-Active"
-            callback(f"🚀 Initializing MSN {mode_label} Guest Generation ({count} accounts, Region: {region})...")
+            callback(f"🚀 Initializing RG {mode_label} Guest Generation ({count} accounts, Region: {region})...")
 
         for idx in range(1, count + 1):
             if callback:
@@ -917,17 +917,17 @@ class AccountGenerator:
                         callback(f"✅ [Account {idx}/{count}] Created: {retry_acc.get('name')} | UID: {retry_acc.get('uid')}")
 
         if callback:
-            callback(f"🎉 Generated {len(results)}/{count} MSN accounts successfully.")
+            callback(f"🎉 Generated {len(results)}/{count} RG accounts successfully.")
         return results
 
 
 if __name__ == "__main__":
     print("=" * 60)
-    print("  MSN BR RANK GLORY — GUEST ACCOUNT GENERATOR")
+    print("  RG BR RANK GLORY — GUEST ACCOUNT GENERATOR")
     print("=" * 60)
     def _print_cb(msg):
         print(f"[*] {msg}")
-    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="MSN", callback=_print_cb)
+    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="RIFAT", callback=_print_cb)
     print(f"\nCompleted! Generated {len(res)} accounts.")
     for r in res:
         print(f"UID: {r['uid']} | Password: {r['password']} | Name: {r['name']}")
